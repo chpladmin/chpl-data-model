@@ -1,3 +1,6 @@
+-- Deployment file for version 28.10.1
+--     as of 2026-12-07
+-- ./changes/ocd-5418.sql
 -- The end day is being put in as the last day the criterion should appear as active. 
 -- On any day following the end_day the criteria will be treated as removed in our system.
 
@@ -69,3 +72,8 @@ WHERE certification_criterion_id = 56;
 UPDATE openchpl.certification_criterion
 SET end_day = '2026-12-31'
 WHERE certification_criterion_id = 181;
+;
+insert into openchpl.data_model_version (version, deploy_date, last_modified_user) values ('28.10.1', '2026-12-07', -1);
+\i dev/openchpl_soft-delete.sql
+\i dev/openchpl_views.sql
+\i dev/openchpl_grant-all.sql
