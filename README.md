@@ -9,7 +9,9 @@ $ cd chpl-data-model
 
 ## Data model development process
 
-Since the CHPL is running in production, any changes to the data-model must be done in such a way that they do not negatively impact the live data. For development purposes, DML and DDL scripts must be able to be executed multiple times, where at the end of any execution the database must be in the correct "target" state. The files in the `/dev` subdirectory should describe the live data-model as well; this means that any change done to the live database must be implemented in the "model" files as well.
+Since the CHPL is running in production, any changes to the data-model must be done in such a way that they do not negatively impact the live data. For development purposes, DML and DDL scripts must be able to be executed multiple times, where at the end of any execution the database must be in the correct "target" state.
+
+There is no file of table definitions: the tables come from the production backup plus the `changes/` scripts applied since. The files in the `/dev` subdirectory hold the views and functions, the soft-delete triggers, the grants, and the FF4j, Quartz and shared store schemas.
 
 ### Updating Soft Deletes and Views
 To update the soft delete triggers, update the `dev/openchpl_soft-delete.sql` script to include updates.
