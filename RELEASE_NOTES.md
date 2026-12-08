@@ -1,5 +1,13 @@
 # Release Notes
 
+## Version 28.10.1
+_7 December 2026_
+
+### Data Changes
+* Set criteria removal dates for HTI-5
+
+---
+
 ## Version 28.10.0
 _23 November 2026_
 
