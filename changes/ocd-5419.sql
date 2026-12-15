@@ -27,7 +27,7 @@ CREATE CONSTRAINT TRIGGER rwt_results_change_request_report_last_modified_user_c
 
 CREATE TABLE IF NOT EXISTS openchpl.rwt_results_change_request_report_listing (
   id bigserial NOT NULL,
-  rwt_results_change_request_report_id date NOT NULL,
+  rwt_results_change_request_report_id bigint NOT NULL,
   listing_id bigint NULL,
   change_request_status_id bigint NULL,
   creation_date timestamp without time zone NOT NULL DEFAULT now(),
@@ -81,7 +81,7 @@ CREATE CONSTRAINT TRIGGER sbul_change_request_report_last_modified_user_constrai
 
 CREATE TABLE IF NOT EXISTS openchpl.sbul_change_request_report_listing (
   id bigserial NOT NULL,
-  sbul_change_request_report_id date NOT NULL,
+  sbul_change_request_report_id bigint NOT NULL,
   listing_id bigint NULL,
   change_request_status_id bigint NULL,
   creation_date timestamp without time zone NOT NULL DEFAULT now(),
