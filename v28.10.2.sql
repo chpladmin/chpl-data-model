@@ -1,3 +1,6 @@
+-- Deployment file for version 28.10.2
+--     as of 2026-12-22
+-- ./changes/ocd-5617.sql
 -- OCD-5617: Remove the (g)(3) Standard
 --
 -- The "NISTIR 7742 ..." standard (citation 170.315(g)(3)(iv)) was added to 170.315 (g)(3) by mistake and
@@ -46,3 +49,8 @@ BEGIN
     GET DIAGNOSTICS v_count = ROW_COUNT;
     RAISE NOTICE 'OCD-5617: deleted % standard row(s)', v_count;
 END $$;
+;
+insert into openchpl.data_model_version (version, deploy_date, last_modified_user) values ('28.10.2', '2026-12-22', -1);
+\i dev/openchpl_soft-delete.sql
+\i dev/openchpl_views.sql
+\i dev/openchpl_grant-all.sql
