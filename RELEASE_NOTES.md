@@ -1,5 +1,13 @@
 # Release Notes
 
+## Version 28.10.2
+_22 December 2026_
+
+### Data Changes
+* Remove the 170.315 (g)(3) standard
+
+---
+
 ## Version 28.10.1
 _7 December 2026_
 
